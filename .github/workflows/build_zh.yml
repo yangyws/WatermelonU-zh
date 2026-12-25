@@ -81,11 +81,22 @@ jobs:
           name: WatermelonU-zh-APK
           path: upload/WatermelonU-zh.apk
 
+      - name: Determine release version
+        id: version
+        run: |
+          GRADLE=src/android/app/build.gradle.kts
+          MAJOR=$(grep -E 'val cemuVersionMajor' "$GRADLE" | grep -oE '[0-9]+')
+          MINOR=$(grep -E 'val cemuVersionMinor' "$GRADLE" | grep -oE '[0-9]+')
+          COMMIT=$(grep -E 'val cemuUpstreamCommit' "$GRADLE" | sed -E 's/.*"([^"]+)".*/\1/')
+          WM_VER=$(grep -E 'val watermelonVersion\s*=' "$GRADLE" | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "tag=${MAJOR}.${MINOR}.${COMMIT}-${WM_VER}-zh" >> "$GITHUB_OUTPUT"
+          echo "name=WatermelonU-zh ${WM_VER}" >> "$GITHUB_OUTPUT"
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.0.1-zh.${{ github.run_number }}
-          name: WatermelonU-zh 0.0.1-zh.${{ github.run_number }}
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: ${{ steps.version.outputs.name }}
           files: upload/WatermelonU-zh.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
