@@ -1,5 +1,7 @@
 # WatermelonU
 
+English | [繁體中文 (台灣)](README.zh-TW.md)
+
 <p align="center">
   <img src=".github/images/readme/watermelonu-readme-banner.png" width="900" alt="WatermelonU — Wii U emulation for Android handhelds" />
 </p>
