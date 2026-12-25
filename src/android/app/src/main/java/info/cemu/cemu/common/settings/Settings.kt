@@ -5,7 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.core.MultiProcessDataStoreFactory
 import androidx.datastore.core.Serializer
 import androidx.datastore.dataStoreFile
-import info.cemu.cemu.common.ui.localization.DEFAULT_LANGUAGE
+import info.cemu.cemu.common.ui.localization.SYSTEM_DEFAULT_LANGUAGE
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.io.InputStream
@@ -22,7 +22,7 @@ data class EmulationSettings(
 
 @Serializable
 data class GuiSettings(
-    val language: String = DEFAULT_LANGUAGE,
+    val language: String = SYSTEM_DEFAULT_LANGUAGE,
 )
 
 @Serializable
