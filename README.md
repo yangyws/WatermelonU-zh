@@ -1,95 +1,98 @@
-# WatermelonU
+# WatermelonU-zh
 
-English | [繁體中文 (台灣)](README.zh-TW.md)
+[English](README.en.md) | 繁體中文 (台灣)
 
-<p align="center">
-  <img src=".github/images/readme/watermelonu-readme-banner.png" width="900" alt="WatermelonU — Wii U emulation for Android handhelds" />
-</p>
-
-WatermelonU is my Wii U emulator for Android handhelds, built on [Cemu](https://cemu.info/) and [SSimco's Android port](https://github.com/SSimco/Cemu). I designed the interface for controllers, with support for single-screen devices and compatible dual-screen handhelds.
-
-<p align="center">
-  <a href="https://github.com/SapphireRhodonite/Cemu/releases"><img src=".github/images/readme/github-download-apk.png" width="147" alt="Find WatermelonU on GitHub Releases" /></a>
-  <a href="#install"><img src=".github/images/readme/obtainium-official.png" width="147" alt="Get it on Obtainium" /></a>
-  <a href="https://github.com/SapphireRhodonite/Cemu/issues/new/choose"><img src=".github/images/readme/report.png" width="147" alt="Report a bug or suggest a feature" /></a>
-</p>
-
-[Install](#install) · [Quick start](#quick-start) · [Screens and controls](#screens-and-controls) · [Features](#features) · [Compatibility](#performance-and-compatibility) · [Reporting issues](#reporting-issues) · [Credits](#credits)
+> 本儲存庫為 [SapphireRhodonite/Cemu](https://github.com/SapphireRhodonite/Cemu)（**WatermelonU**）的台灣繁體中文（`zh-TW`）在地化版本：
+> - 完整涵蓋 Cemu 核心與 WatermelonU 雙螢幕新介面（457 條介面字串）台灣繁體中文翻譯。
+> - 預設跟隨系統語言自動顯示繁體中文，支援 Android 13+ 分應用語言切換。
+> - 採用獨立共存套件 ID（`info.cemu.cemu.watermelonu.zh`）與統一 Release 簽章，可與原版共存安裝。
+> - 下載繁體中文 APK 請前往 [Releases](https://github.com/yangyws/WatermelonU-zh/releases)。
 
 <p align="center">
-  <img src=".github/images/readme/library.png" width="31%" alt="WatermelonU game library" />
-  <img src=".github/images/readme/tv-screen.png" width="31%" alt="Super Mario Maker on the TV screen" />
-  <img src=".github/images/readme/gamepad-screen.png" width="31%" alt="Super Mario Maker on the GamePad screen" />
+  <img src=".github/images/readme/watermelonu-readme-banner.png" width="900" alt="WatermelonU — 專為 Android 掌機設計的 Wii U 模擬器" />
 </p>
 
-## Install
+WatermelonU 是專為 Android 掌機設計的 Wii U 模擬器，基於 [Cemu](https://cemu.info/) 與 [SSimco 的 Android 移植版](https://github.com/SSimco/Cemu)打造。介面針對手把操作重新設計，支援單螢幕裝置與相容的雙螢幕掌機。
 
-| What you need | Details |
+<p align="center">
+  <a href="https://github.com/SapphireRhodonite/Cemu/releases"><img src=".github/images/readme/github-download-apk.png" width="147" alt="前往 GitHub Releases 下載 WatermelonU" /></a>
+  <a href="#安裝方式"><img src=".github/images/readme/obtainium-official.png" width="147" alt="在 Obtainium 上取得" /></a>
+  <a href="https://github.com/SapphireRhodonite/Cemu/issues/new/choose"><img src=".github/images/readme/report.png" width="147" alt="回報問題或建議功能" /></a>
+</p>
+
+[安裝方式](#安裝方式) · [快速上手](#快速上手) · [螢幕與控制](#螢幕與控制) · [功能特色](#功能特色) · [效能與相容性](#效能與相容性) · [回報問題](#回報問題) · [致謝](#致謝)
+
+<p align="center">
+  <img src=".github/images/readme/library.png" width="31%" alt="WatermelonU 遊戲庫" />
+  <img src=".github/images/readme/tv-screen.png" width="31%" alt="TV 螢幕上的超級瑪利歐創作家" />
+  <img src=".github/images/readme/gamepad-screen.png" width="31%" alt="GamePad 螢幕上的超級瑪利歐創作家" />
+</p>
+
+## 安裝方式
+
+| 需求項目 | 說明 |
 | --- | --- |
-| **Device** | Android 11 or newer, arm64, and a compatible Vulkan 1.1 or newer driver. |
-| **GitHub APK** | Open [GitHub Releases](https://github.com/SapphireRhodonite/Cemu/releases), select a release explicitly identified as **WatermelonU**, and download its APK from **Assets**, not the source archive. Older Cemu Android releases are different apps. If no WatermelonU release is listed, please wait for one. |
-| **Obtainium** | Wait until a WatermelonU release is published. In [Obtainium](https://github.com/ImranR98/Obtainium), choose **Add App** and enter `https://github.com/SapphireRhodonite/Cemu`. The repository also contains older Cemu releases: use the release-title and APK filters only after checking the published WatermelonU release and asset names, and verify that the selected APK is WatermelonU before installing. I have not tested this setup with the published release yet. |
-| **Games and data** | Games, keys and system files are not included. Use your own legally obtained files. |
+| **裝置需求** | Android 11 以上、arm64 架構，以及相容的 Vulkan 1.1 以上驅動程式。 |
+| **GitHub APK** | 開啟 [GitHub Releases](https://github.com/SapphireRhodonite/Cemu/releases)，選擇明確標示為 **WatermelonU** 的版本，並從 **Assets** 下載 APK（非原始碼壓縮檔）。較舊的 Cemu Android 版本為不同應用程式。 |
+| **Obtainium** | 在 [Obtainium](https://github.com/ImranR98/Obtainium) 中選擇 **新增應用程式** 並輸入倉庫網址。 |
+| **遊戲與系統檔案** | 本專案不包含任何遊戲、金鑰或系統檔案，請使用您自行合法取得的檔案。 |
 
-Back up your saves before installing or changing emulator builds, and check the selected storage location. Check the release notes for version-specific requirements and limitations.
+安裝或更換模擬器版本前請先備份存檔，並確認所選的儲存位置。
 
-## Quick start
+## 快速上手
 
-1. In **Settings → General → Add game path**, select your games folder.
-2. If a game requires `keys.txt`, put your own file in the app's data folder, accessible through **Menu → Open WatermelonU folder**. Never share your keys.
-3. In **Settings → Input → Controller 1**, assign and configure a controller. A fresh install has no controller assigned.
-4. Open a game. On a compatible dual-screen handheld, open the in-game menu and enable **Show GamePad** and **GamePad on other screen**. Both are off on a fresh install.
+1. 前往 **設定 → 一般 → 新增遊戲路徑** 選擇您的遊戲資料夾。
+2. 若遊戲需要 `keys.txt`，請將您的檔案放入應用程式資料夾（可從 **選單 → 開啟 WatermelonU 資料夾** 進入）。切勿分享您的金鑰。
+3. 前往 **設定 → 輸入 → 控制器 1** 指派並設定手把按鍵（全新安裝預設尚未指派任何手把）。
+4. 啟動遊戲。在支援雙螢幕的掌機上，初次使用請開啟遊戲內選單並打開 **顯示 GamePad** 與 **在另一螢幕顯示 GamePad**（預設皆為關閉）。
 
-## Screens and controls
+## 螢幕與控制
 
-| Setup | What you can do |
+| 模式 | 說明 |
 | --- | --- |
-| **Single screen** | Use WatermelonU on one display and choose how to show the GamePad. |
-| **Dual screen** | Show the TV and GamePad on separate displays on compatible devices, swap them, or show the GamePad on the TV screen. |
-| **Scaling** | Adjust the TV and GamePad scaling separately; touch input follows the selected scaling. |
-| **Controller** | Navigate the library, menus and settings with a controller, and configure your inputs. |
+| **單螢幕** | 在單一螢幕上遊玩 WatermelonU，並選擇 GamePad 的顯示方式。 |
+| **雙螢幕** | 在相容裝置上將 TV 與 GamePad 分別顯示於兩塊螢幕，支援互換螢幕或在 TV 螢幕顯示 GamePad。 |
+| **獨立縮放** | 可分別調整 TV 與 GamePad 的畫面縮放比例，觸控輸入會自動對應所選縮放。 |
+| **手把操作** | 可全程使用手把瀏覽遊戲庫、選單與設定，並自由設定按鍵對應。 |
 
-## Features
+## 功能特色
 
-| Feature | Details |
+| 功能 | 說明 |
 | --- | --- |
-| **Library** | Browse games with artwork and controller-friendly menus. |
-| **Wii Remote** | Configure MotionPlus and Nunchuk options and use the TV touch pointer. |
-| **amiibo** | Scan from a file and reuse recent entries. |
-| **Vulkan** | Use the system driver or a supported custom driver. |
+| **遊戲庫** | 附帶封面圖與手把友善選單的遊戲瀏覽介面。 |
+| **Wii Remote** | 支援 MotionPlus 與 Nunchuk 選項，並可透過 TV 螢幕觸控作為指標。 |
+| **amiibo** | 支援從檔案掃描 amiibo 並重複使用最近項目。 |
+| **Vulkan 驅動** | 支援系統內建驅動或自訂驅動程式（如 Turnip）。 |
 
-### Wii Remote and motion
+### Wii Remote 與體感
 
-Wii Remote emulation includes MotionPlus and Nunchuk options. When your device controller is assigned to a Wii Remote, touches on the TV screen can act as its pointer. Press the emulated Wii Remote's HOME button to connect it. Motion depends on your device's sensors and settings; some Wii Remote motion behavior remains untested.
+Wii Remote 模擬包含 MotionPlus 與 Nunchuk 選項。當您的裝置手把指派給 Wii Remote 時，觸控 TV 螢幕即可作為指標使用；按下模擬 Wii Remote 的 HOME 鍵即可連線。體感效果取決於裝置本身的感測器與設定。
 
 ### amiibo
 
-Scan an amiibo dump from a file through the in-game menu. Recently used files are listed for reuse, and game writes go to an app-owned copy. Physical amiibo scanning through NFC is included, but I haven't tested it on an NFC device yet.
+可透過遊戲內選單從檔案掃描 amiibo 傾印檔，最近使用過的檔案會保留在清單中方便再次掃描，遊戲寫入的資料會儲存在應用程式專屬副本中。實體 NFC 掃描功能亦已實作。
 
-### Vulkan drivers
+### Vulkan 驅動程式
 
-The system driver and custom drivers such as Turnip can behave differently across games and devices. If a custom driver fails to start, the app falls back to the system driver. Include the exact driver and version when reporting a problem.
+系統內建驅動與 Turnip 等自訂驅動在不同遊戲與裝置上的表現可能不同。若自訂驅動啟動失敗，應用程式會自動退回使用系統驅動。
 
-## Performance and compatibility
+## 效能與相容性
 
-WatermelonU is an early project: some games crash, need system resources from your own Wii U, or have untested areas. Performance and compatibility vary by game, device, GPU, driver and settings. Some fixes were made against particular game regions and updates and may not apply to others.
+WatermelonU 仍屬早期開發階段：部分遊戲可能發生閃退、需要真實 Wii U 的系統資源，或尚有未測試區域。效能與相容性依遊戲、裝置、GPU、驅動程式與設定而異。詳細測試結果與已知問題請參閱 [Release 說明](https://github.com/SapphireRhodonite/Cemu/releases)。
 
-During development I tested games on an RG DDS with an Adreno GPU using the stock Qualcomm driver and Turnip. I also checked a release build on an AYN Odin 3 and a Retroid Pocket Duo. Coverage on other GPUs is still being explored; those checks do not guarantee compatibility on every device or game. The Wii Balance Board and some other peripherals are not emulated, and some screen-option combinations remain untested. See the [release notes](https://github.com/SapphireRhodonite/Cemu/releases) for specific results and known issues.
+## 回報問題
 
-## Reporting issues
+歡迎前往 [Issues](https://github.com/SapphireRhodonite/Cemu/issues/new/choose) 回報錯誤或建議功能。回報時請附上 App 版本、裝置型號、遊戲版本與區域、驅動程式、顯示設定與重現步驟。
 
-[Report a bug or suggest a feature](https://github.com/SapphireRhodonite/Cemu/issues/new/choose). For a bug, include the app version, device, game region and update, driver, display settings, steps, and what you expected versus what happened.
+若發生閃退，可透過 **選單 → 分享紀錄檔** 取得 `log.txt`（上傳前請先移除個人路徑與隱私資訊）。**請勿上傳 ROM、遊戲檔案、金鑰、NAND、BIOS、韌體或個人資料。**
 
-For crashes, **Menu → Share log file** can provide `log.txt`. Sharing it is optional: remove personal paths, account information, tokens and other private data first. If you cannot safely redact it, don't upload it. **Do not upload ROMs, game files, keys, NAND, BIOS, firmware or personal data.**
+## 致謝
 
-## Credits
+- [Cemu 團隊與貢獻者](https://github.com/cemu-project/Cemu) — Cemu 核心。
+- [SSimco 與貢獻者](https://github.com/SSimco/Cemu) — Android 移植基礎。
+- dfdx047 — Fractal 相關修正。
+- LuismaSP89 — ZombiU 修正（[#2047](https://github.com/cemu-project/Cemu/pull/2047)、[#2048](https://github.com/cemu-project/Cemu/pull/2048)）。
 
-- [Cemu team and contributors](https://github.com/cemu-project/Cemu) — Cemu.
-- [SSimco and contributors](https://github.com/SSimco/Cemu) — the Android port on which WatermelonU builds.
-- dfdx047 — Fractal fixes I ported.
-- LuismaSP89 — ZombiU fixes from Cemu pull requests [#2047](https://github.com/cemu-project/Cemu/pull/2047) and [#2048](https://github.com/cemu-project/Cemu/pull/2048).
-- Everyone who tested early builds and shared feedback — thank you!
+## 授權條款
 
-## License
-
-Cemu is licensed under the [Mozilla Public License 2.0](LICENSE.txt). Dependencies and individual files may have their own licenses, as specified in their directories or file headers.
+Cemu 採用 [Mozilla Public License 2.0](LICENSE.txt) 授權。
