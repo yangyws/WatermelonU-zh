@@ -1,6 +1,7 @@
 import com.android.build.gradle.internal.tasks.factory.dependsOn
 import java.io.IOException
 import java.security.MessageDigest
+import java.util.Properties
 import java.util.regex.Pattern
 import javax.xml.bind.DatatypeConverter
 
@@ -42,7 +43,7 @@ android {
     compileSdk = 36
     ndkVersion = "29.0.14206865"
     defaultConfig {
-        applicationId = "info.cemu.cemu.watermelonu"
+        applicationId = "info.cemu.cemu.watermelonu.zh"
         providers.gradleProperty("watermelonuApplicationIdSuffix").orNull?.let { applicationIdSuffix = it }
         minSdk = 30
         targetSdk = 35
@@ -69,15 +70,37 @@ android {
         jniLibs.useLegacyPackaging = true
     }
 
-    val keystoreFilePath: String? = System.getenv("ANDROID_STORE_FILE")
+    val keystoreProperties = Properties().apply {
+        val propsFile = rootProject.file("key.properties")
+        if (propsFile.isFile) {
+            propsFile.inputStream().use { load(it) }
+        }
+    }
+    val keystoreFilePath: String? = System.getenv("ANDROID_KEYSTORE_FILE")
+        ?: System.getenv("ANDROID_STORE_FILE")
+        ?: keystoreProperties.getProperty("storeFile")
+    val resolvedKeystoreFile: File? = keystoreFilePath?.let { raw ->
+        val expanded = if (raw.startsWith("~/")) {
+            System.getProperty("user.home") + raw.substring(1)
+        } else {
+            raw
+        }
+        file(expanded)
+    }
 
     signingConfigs {
-        if (keystoreFilePath != null) {
+        if (resolvedKeystoreFile != null && resolvedKeystoreFile.isFile) {
             create("release") {
-                storeFile = file(keystoreFilePath)
-                storePassword = System.getenv("ANDROID_KEY_STORE_PASSWORD")
+                storeFile = resolvedKeystoreFile
+                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                    ?: System.getenv("ANDROID_KEY_STORE_PASSWORD")
+                    ?: keystoreProperties.getProperty("storePassword")
                 keyAlias = System.getenv("ANDROID_KEY_ALIAS")
-                keyPassword = System.getenv("ANDROID_KEY_STORE_PASSWORD")
+                    ?: keystoreProperties.getProperty("keyAlias")
+                keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+                    ?: System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                    ?: System.getenv("ANDROID_KEY_STORE_PASSWORD")
+                    ?: keystoreProperties.getProperty("keyPassword")
             }
         }
     }
@@ -92,7 +115,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = if (keystoreFilePath != null) {
+            signingConfig = if (resolvedKeystoreFile != null && resolvedKeystoreFile.isFile) {
                 signingConfigs.getByName("release")
             } else {
                 signingConfigs.getByName("debug")

@@ -1,0 +1,91 @@
+name: Build WatermelonU-zh APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+env:
+  VCPKG_ROOT: "${{github.workspace}}/dependencies/vcpkg"
+  VCPKG_BINARY_SOURCES: "clear;nuget,GitHub,readwrite"
+  VCPKG_FORCE_DOWNLOADED_BINARIES: true
+
+jobs:
+  build:
+    name: Build WatermelonU-zh Release APK
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          submodules: "recursive"
+          fetch-depth: 0
+
+      - name: Install system dependencies
+        run: |
+          sudo apt update -qq
+          sudo apt install -y gettext mono-complete
+
+      - name: Uncompile message catalogs
+        run: |
+          for mo_file in bin/resources/*/cemu.mo
+          do
+            language_code=$(basename $(dirname "$mo_file"))
+            if [ "$language_code" = "zh" ]; then
+              continue
+            fi
+            po_file="src/android/app/src/main/assets/translations/$language_code/cemu.po"
+            mkdir -p "$(dirname "$po_file")"
+            msgunfmt "$mo_file" -o "$po_file" || echo "Failed to uncompile $mo_file"
+          done
+
+      - name: Setup vcpkg binary cache
+        uses: ./.github/actions/set-up-vcpkg-binary-cache-action
+        with:
+          github-token: "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: Build WatermelonU-zh
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          export JAVA_HOME=$JAVA_HOME_21_X64
+          cd ./src/android
+
+          if [[ -n "$ANDROID_KEYSTORE_BASE64" ]]; then
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > store.jks
+            export ANDROID_KEYSTORE_FILE="$(pwd)/store.jks"
+            echo "Android release keystore configured."
+          else
+            echo "No ANDROID_KEYSTORE_BASE64 secret found; falling back to debug signing."
+          fi
+
+          ./gradlew assembleRelease
+
+      - name: Package APK
+        run: |
+          mkdir -p upload
+          APK_FILE=$(find src/android/app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          cp "$APK_FILE" upload/WatermelonU-zh.apk
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WatermelonU-zh-APK
+          path: upload/WatermelonU-zh.apk
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.0.1-zh.${{ github.run_number }}
+          name: WatermelonU-zh 0.0.1-zh.${{ github.run_number }}
+          files: upload/WatermelonU-zh.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
